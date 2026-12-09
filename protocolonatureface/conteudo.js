@@ -36,7 +36,9 @@ window.CONTEUDO = {
     // WhatsApp sem destinatário (a pessoa escolhe o contato).
     whatsapp: "5562985150061",
     // Mensagem que já vem escrita quando a pessoa abre o WhatsApp
-    mensagemWhatsapp: "Olá! Tenho interesse na Formação Protocolo NatureFace.",
+    mensagemWhatsapp: "Olá! Tenho interesse na Formação Protocolo NatureFace®.",
+    // Mensagem dos botões de inscrição ("Quero garantir minha vaga", "Quero participar" etc.)
+    mensagemVaga: "Olá! Vim pelo site e tenho interesse na Formação Protocolo NatureFace®. Pode me contar sobre as próximas turmas e como garantir minha vaga?",
     // Como o número aparece escrito no rodapé
     whatsappExibicao: "(62) 98515-0061",
     instagram: "@dra.rosanaa",   // Instagram da Dra. Rosana
@@ -64,7 +66,6 @@ window.CONTEUDO = {
     incluso: "Incluso",
     turmas: "Agenda",
     condicoes: "Investimento",
-    formulario: "Inscrição",
     faq: "Dúvidas",
     cta: "Próxima turma"
   },
@@ -127,7 +128,7 @@ window.CONTEUDO = {
     // Para usar YouTube/Vimeo no lugar, deixe videoArquivo vazio e cole o link em "video".
     videoArquivo: "videos/apresentacao-protocolo.mp4",
     videoArquivoWebm: "videos/apresentacao-protocolo.webm",
-    videoCapa: "videos/apresentacao-protocolo-poster.webp?v=20261209",
+    videoCapa: "videos/apresentacao-protocolo-poster.webp?v=20261209b",
     videoLegenda: "Apresentação do protocolo",
     video: "",
     videoMarcador: "[PREENCHER: vídeo de apresentação do protocolo]",
@@ -277,12 +278,12 @@ window.CONTEUDO = {
     legenda: "Casos do portfólio da Dra. Rosana Vecchi. Cada pele responde de um jeito.",
     dica: "Deslize para ver os casos",
     pares: [
-      { antes: "imagens/ad-01-antes.webp", depois: "imagens/ad-01-depois.webp", tema: "Rugas e flacidez",          pagina: 2 },
-      { antes: "imagens/ad-02-antes.webp", depois: "imagens/ad-02-depois.webp", tema: "Rugas e qualidade da pele", pagina: 14 },
-      { antes: "imagens/ad-03-antes.webp", depois: "imagens/ad-03-depois.webp", tema: "Flacidez e rugas",          pagina: 9 },
-      { antes: "imagens/ad-04-antes.webp", depois: "imagens/ad-04-depois.webp", tema: "Textura e manchas",         pagina: 5 },
-      { antes: "imagens/ad-05-antes.webp", depois: "imagens/ad-05-depois.webp", tema: "Qualidade da pele, perfil", pagina: 11 },
-      { antes: "imagens/ad-06-antes.webp", depois: "imagens/ad-06-depois.webp", tema: "Cicatrizes de acne",        pagina: 10 }
+      { antes: "imagens/ad-01-antes.webp?v=20261209w", depois: "imagens/ad-01-depois.webp?v=20261209w", tema: "Rugas e flacidez",          pagina: 2 },
+      { antes: "imagens/ad-02-antes.webp?v=20261209w", depois: "imagens/ad-02-depois.webp?v=20261209w", tema: "Rugas e qualidade da pele", pagina: 14 },
+      { antes: "imagens/ad-03-antes.webp?v=20261209w", depois: "imagens/ad-03-depois.webp?v=20261209w", tema: "Flacidez e rugas",          pagina: 9 },
+      { antes: "imagens/ad-04-antes.webp?v=20261209w", depois: "imagens/ad-04-depois.webp?v=20261209w", tema: "Textura e manchas",         pagina: 5 },
+      { antes: "imagens/ad-05-antes.webp?v=20261209w", depois: "imagens/ad-05-depois.webp?v=20261209w", tema: "Preenchimento",             pagina: 11 },
+      { antes: "imagens/ad-06-antes.webp?v=20261209w", depois: "imagens/ad-06-depois.webp?v=20261209w", tema: "Cicatrizes de acne",        pagina: 10 }
     ]
   },
 
@@ -295,10 +296,8 @@ window.CONTEUDO = {
     //   original → foto completa, que aparece ao clicar em "Ampliar"
     casos: [
       { card: "imagens/caso-01.webp", original: "imagens/antes-depois-01.webp", legenda: "Região periorbital e malar",    descricao: "Antes e depois: pele da região dos olhos e da bochecha" },
-      { card: "imagens/caso-02.webp", original: "imagens/antes-depois-02.webp", legenda: "Região periorbital e temporal", descricao: "Antes e depois: pele ao redor dos olhos e da têmpora" },
-      { card: "imagens/caso-03.webp", original: "imagens/antes-depois-03.webp", legenda: "Face completa",                 descricao: "Antes e depois: rosto inteiro de frente" },
-      { card: "imagens/caso-04.webp", original: "imagens/antes-depois-04.webp", legenda: "Região dos olhos", descricao: "Antes e depois: região dos olhos" },
-      { card: "imagens/caso-05.webp", original: "imagens/antes-depois-05.webp", legenda: "Textura e cicatrizes",          descricao: "Antes e depois: textura da pele e cicatrizes na bochecha" }
+      { card: "imagens/caso-02.webp", original: "imagens/antes-depois-02.webp", legenda: "Região periorbital e temporal", descricao: "Antes e depois: pele ao redor dos olhos e da têmpora" }
+      // Casos 03, 04 e 05 saíram a pedido da CEO (09/12/2026). Os arquivos continuam em imagens/.
     ]
   },
 
@@ -379,19 +378,18 @@ window.CONTEUDO = {
   },
 
   /* -------------------------------------------------------------------
-     PRÓXIMAS TURMAS — aparecem na tabela e na lista do formulário
+     PRÓXIMAS TURMAS — aparecem na agenda da página
      ------------------------------------------------------------------- */
   turmas: {
     titulo: "Próximas turmas",
-    // Cada turma vira um card. "dataCompleta" vai na mensagem do WhatsApp
-    // e na lista do formulário.
+    // Cada turma vira um card. "dataCompleta" vai na mensagem do WhatsApp.
     lista: [
       { mes: "Janeiro",   dias: "15 e 16", ano: "2027", formato: "2 dias presenciais", horario: "8h às 18h", dataCompleta: "15 e 16 de janeiro de 2027" },
       { mes: "Fevereiro", dias: "26 e 27", ano: "2027", formato: "2 dias presenciais", horario: "8h às 18h", dataCompleta: "26 e 27 de fevereiro de 2027" }
     ],
     botaoTurma: "Quero esta turma",
     // Mensagem do WhatsApp ao clicar em "Quero esta turma" ({data} vira a data da turma)
-    mensagemTurma: "Olá! Tenho interesse na Formação Protocolo NatureFace, turma de {data}.",
+    mensagemTurma: "Olá! Tenho interesse na Formação Protocolo NatureFace®, turma de {data}.",
     texto: "",   // frase opcional abaixo do título (vazio = não aparece)
     botao: "Quero reservar minha vaga"
   },
@@ -405,26 +403,6 @@ window.CONTEUDO = {
     texto: "Valores, formas de pagamento e condições de cada turma são apresentados pelo nosso time comercial, de forma individual.",
     detalhe: "Chame no WhatsApp e receba as informações da turma que combina com a sua agenda.",
     botao: "Falar com o time comercial"
-  },
-
-  /* -------------------------------------------------------------------
-     10. FORMULÁRIO DE INTERESSE (abre numa janela ao clicar nos botões
-     "Quero participar", "Quero garantir minha vaga" etc.)
-     Por enquanto o envio abre o WhatsApp comercial com os dados
-     preenchidos. A ligação com o CRM entra depois, no arquivo
-     script.js, na função enviarFormulario.
-     ------------------------------------------------------------------- */
-  formulario: {
-    titulo: "Dê o primeiro passo",
-    texto: "Deixe seus dados. Nossa equipe entra em contato com as próximas datas e condições.",
-    profissoes: [
-      "[PREENCHER: profissões habilitadas]",
-      "Outra"
-    ],
-    botaoAbrir: "Quero me inscrever",   // botão da seção que abre o formulário
-    botao: "Quero receber as informações",
-    mensagemEnviado: "Falta só um passo: toque em Enviar no WhatsApp para falar com nossa equipe.",
-    botaoWhatsapp: "Prefiro falar no WhatsApp"
   },
 
   /* -------------------------------------------------------------------

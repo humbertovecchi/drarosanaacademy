@@ -44,10 +44,19 @@
   /* ---------- WhatsApp ---------- */
   var ct = C.contato || {};
   var numero = String(ct.whatsapp || "").replace(/\D/g, "");
-  var linkWa = "https://wa.me/" + (numero.length >= 12 ? numero : "") + "?text=" + encodeURIComponent(ct.mensagemWhatsapp || "");
-  document.querySelectorAll(".js-wa").forEach(function (a) {
-    a.href = linkWa; a.target = "_blank"; a.rel = "noopener";
-  });
+  function linkWa(msg) { return "https://wa.me/" + (numero.length >= 12 ? numero : "") + "?text=" + encodeURIComponent(msg || ""); }
+  // data-wa="vaga": botões de inscrição ("Quero garantir minha vaga" etc.) usam a mensagem de vaga
+  // sem número válido (ex.: conteudo.js não carregou), mantém o link que já vem no HTML
+  function preparaWa(a) {
+    if (numero.length >= 12) a.href = linkWa(a.getAttribute("data-wa") === "vaga" ? (ct.mensagemVaga || ct.mensagemWhatsapp) : ct.mensagemWhatsapp);
+    a.target = "_blank"; a.rel = "noopener";
+  }
+  document.querySelectorAll(".js-wa").forEach(preparaWa);
+  // "Quero esta turma": usa turmas.mensagemTurma, trocando {data} pela data da turma
+  function msgTurma(T, t) {
+    var data = semTags(t.dataCompleta || t.dias || "");
+    return T.mensagemTurma ? T.mensagemTurma.replace("{data}", data) : (ct.mensagemWhatsapp || "");
+  }
   document.querySelectorAll(".js-insta").forEach(function (a) {
     if (ct.instagramLink) { a.href = ct.instagramLink; a.target = "_blank"; a.rel = "noopener"; }
     else a.removeAttribute("href");
@@ -71,7 +80,7 @@
     el.innerHTML = celular ? '<picture><source media="(max-width: 720px)" srcset="' + esc(celular) + '">' + img + "</picture>" : img;
   }
   var b = C.banner || {};
-  foto(document.querySelector('[data-foto="banner"]'), b.foto, b.fotoDescricao, "[PREENCHER: foto da Dra. Rosana]", false, true, b.fotoCelular,
+  foto(document.querySelector('[data-foto="banner"]'), b.foto, b.fotoDescricao, "[PREENCHER: foto da Dra. Rosana]", false, false, b.fotoCelular,
     b.foto === "imagens/dra-rosana-hero-asa.webp" ? "imagens/dra-rosana-hero-asa-700.webp 700w, imagens/dra-rosana-hero-asa.webp 1244w" : "", "(max-width: 1100px) 50vw, 640px");
   var dr = C.draRosana || {};
   foto(document.querySelector('[data-foto="draRosana"]'), dr.foto, dr.titulo, "[PREENCHER: foto da Dra. Rosana em atendimento ou aula]", true, false, "",
@@ -131,7 +140,7 @@
       '<span class="video-capa-legenda">' + marca(P.videoLegenda || "") + "</span></button>";
     pv.querySelector(".video-capa").addEventListener("click", function () {
       var v = document.createElement("video");
-      v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.preload = "auto";
+      v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.preload = "auto"; // só é criado no clique
       if (P.videoCapa) v.poster = P.videoCapa;
       var s1 = document.createElement("source"); s1.src = P.videoArquivo; s1.type = "video/mp4"; v.appendChild(s1);
       if (P.videoArquivoWebm) { var s2 = document.createElement("source"); s2.src = P.videoArquivoWebm; s2.type = "video/webm"; v.appendChild(s2); }
@@ -229,9 +238,9 @@
         var tem = x.tipo === "video" ? !!x.video : !!x.arquivo;
         var dentro;
         if (x.tipo === "foto" && x.arquivo) {
-          dentro = '<img src="' + esc(x.arquivo) + '" alt="' + esc(semTags(x.legenda)) + '" loading="lazy">';
+          dentro = '<img src="' + esc(x.arquivo) + '" alt="' + esc(semTags(x.legenda)) + '" loading="lazy" decoding="async">';
         } else if (x.tipo === "video" && x.video) {
-          dentro = (x.capa ? '<img src="' + esc(x.capa) + '" alt="" loading="lazy">' : placeholder("", false)) +
+          dentro = (x.capa ? '<img src="' + esc(x.capa) + '" alt="" loading="lazy" decoding="async">' : placeholder("", false)) +
             '<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>';
         } else {
           dentro = placeholder(x.legenda, false);
@@ -246,7 +255,7 @@
     "depoimentos.prints": function () {
       return (C.depoimentos.itens || []).filter(function (d) { return d.tipo === "print" && d.imagem; }).map(function (d, i) {
         return '<button class="dep-print" type="button" data-galeria="depoimentos" data-indice="' + i + '" aria-label="Ampliar: ' + esc(d.descricao) + '">' +
-          '<img src="' + esc(d.imagem) + '" alt="' + esc(d.descricao) + '" decoding="async"></button>';
+          '<img src="' + esc(d.imagem) + '" alt="' + esc(d.descricao) + '" loading="lazy" decoding="async"></button>';
       }).join("");
     },
     "incluso.protocolos": function () {
@@ -270,19 +279,8 @@
         return '<li class="turma revela" style="--d:' + i + '"><p class="turma-mes">' + marca(t.mes) + " " + marca(t.ano) + '</p>' +
           '<p class="turma-dias">' + marca(t.dias) + '</p>' +
           '<span class="fio" aria-hidden="true"></span><p class="turma-formato">' + mods + (t.horario ? " · " + marca(t.horario) : "") + '</p>' +
-          '<button class="btn btn-ouro js-abre-form" type="button" data-turma="' + esc(semTags(t.dataCompleta)) + '">' + marca(T.botaoTurma || "Quero esta turma") + "</button></li>";
+          '<a class="btn btn-ouro" href="' + esc(linkWa(msgTurma(T, t))) + '" target="_blank" rel="noopener">' + marca(T.botaoTurma || "Quero esta turma") + "</a></li>";
       }).join("");
-    },
-    "formulario.profissoes": function () {
-      return '<option value="">Selecione</option>' + (C.formulario.profissoes || []).filter(function (p) { return MOSTRA || !vazio(p); }).map(function (p) {
-        return '<option value="' + esc(p) + '">' + esc(p) + "</option>";
-      }).join("");
-    },
-    "formulario.turmas": function () {
-      return '<option value="">Selecione</option>' + (C.turmas.lista || []).map(function (t) {
-        var nome = semTags(t.dataCompleta || t.data || t.nome);
-        return '<option value="' + esc(nome) + '">' + esc(nome) + "</option>";
-      }).join("") + '<option value="ainda nao sei">Ainda não sei</option>';
     },
     "faq.itens": function () {
       return (C.faq.itens || []).map(function (f, i) {
@@ -337,17 +335,42 @@
   /* ---------- menu do celular ---------- */
   var topo = document.querySelector(".topo");
   var botaoMenu = document.querySelector(".topo-menu");
-  if (botaoMenu) {
-    botaoMenu.addEventListener("click", function () {
-      var aberto = topo.classList.toggle("aberto");
-      document.body.classList.toggle("menu-aberto", aberto);
-      botaoMenu.setAttribute("aria-expanded", aberto);
-      botaoMenu.textContent = aberto ? "Fechar" : "Menu";
-    });
-    document.querySelectorAll(".topo-nav a").forEach(function (a) {
-      a.addEventListener("click", function () { topo.classList.remove("aberto"); document.body.classList.remove("menu-aberto"); botaoMenu.setAttribute("aria-expanded", "false"); botaoMenu.textContent = "Menu"; });
-    });
+  // A rolagem é travada no <html> (não no body): assim o topo continua preso no alto da tela
+  // mesmo com a página já rolada, e a posição é guardada e devolvida ao fechar.
+  var yMenu = 0;
+  function menuAberto() { return topo.classList.contains("aberto"); }
+  function abreMenu() {
+    yMenu = window.scrollY;
+    topo.classList.remove("escondido");
+    topo.classList.add("aberto");
+    document.documentElement.classList.add("menu-aberto");
+    document.body.classList.add("menu-aberto");
+    botaoMenu.setAttribute("aria-expanded", "true");
+    botaoMenu.textContent = "Fechar";
   }
+  function fechaMenu(foco) {
+    if (!menuAberto()) return;
+    topo.classList.remove("aberto");
+    document.documentElement.classList.remove("menu-aberto");
+    document.body.classList.remove("menu-aberto");
+    botaoMenu.setAttribute("aria-expanded", "false");
+    botaoMenu.textContent = "Menu";
+    if (Math.abs(window.scrollY - yMenu) > 1) window.scrollTo({ top: yMenu, behavior: "instant" });
+    if (foco) botaoMenu.focus({ preventScroll: true }); // sem isso o navegador rola a página ao focar o botão preso no topo
+  }
+  if (botaoMenu) {
+    botaoMenu.addEventListener("click", function () { if (menuAberto()) fechaMenu(); else abreMenu(); });
+    document.querySelectorAll(".topo-nav a").forEach(function (a) {
+      a.addEventListener("click", function () { fechaMenu(); }); // fecha antes do salto para a seção
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuAberto()) fechaMenu(true); });
+    // se a tela crescer para o layout de computador, o menu do celular fecha sozinho
+    var mqPc = window.matchMedia("(min-width: 1101px)");
+    if (mqPc.addEventListener) mqPc.addEventListener("change", function (m) { if (m.matches) fechaMenu(); });
+  }
+  // logo do topo: volta ao começo da página
+  var logoTopo = document.querySelector(".marca-topo");
+  if (logoTopo) logoTopo.addEventListener("click", function (e) { e.preventDefault(); fechaMenu(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
   /* ---------- topo: some ao rolar para baixo, volta ao rolar para cima ---------- */
   (function () {
@@ -393,9 +416,9 @@
     window.addEventListener("resize", function () { var a = document.querySelector(".topo-nav a.ativo"); if (a) marca(a); });
   })();
 
-  /* ---------- botão flutuante do WhatsApp some enquanto o banner (com o botão de WhatsApp) está na tela ---------- */
+  /* ---------- botão flutuante do WhatsApp some enquanto os botões do topo (com o de WhatsApp) estão na tela ---------- */
   (function () {
-    var wa = document.querySelector(".wa-flutuante"), hero = document.querySelector(".hero-acoes");
+    var wa = document.querySelector(".wa-flutuante"), hero = document.querySelector(".tv-acoes");
     if (!wa || !hero || !("IntersectionObserver" in window)) return;
     new IntersectionObserver(function (ents) { wa.classList.toggle("oculto", ents[0].isIntersecting); }).observe(hero);
   })();
@@ -445,11 +468,11 @@
   function abre(nome, i, el) {
     grupo = itensDe(nome); atual = i; origem = el;
     grupoRes = nome === "resultados" ? grupo : null;
-    mostra(); lb.hidden = false; document.body.classList.add("travado");
+    mostra(); lb.hidden = false; document.body.classList.add("travado"); document.documentElement.classList.add("travado");
     lb.querySelector(".lb-fechar").focus();
   }
   function fecha() {
-    lb.hidden = true; midia.innerHTML = ""; document.body.classList.remove("travado");
+    lb.hidden = true; midia.innerHTML = ""; document.body.classList.remove("travado"); document.documentElement.classList.remove("travado");
     if (origem) origem.focus();
   }
   function passo(d) { atual = (atual + d + grupo.length) % grupo.length; mostra(); }
@@ -526,21 +549,30 @@
 
   /* ---------- celular: casos de antes e depois um por vez, com bolinhas ---------- */
   function umPorVez(mq, faixa) {
+    // a faixa rola de verdade (overflow-x: auto + scroll-snap no CSS): aceita arrastar com o dedo
     mq.classList.add("um-por-vez");
-    var itens = Array.prototype.slice.call(faixa.children), n = itens.length, atual = 0, timer = null, pausa = false;
+    var itens = Array.prototype.slice.call(faixa.children), n = itens.length, atual = 0, timer = null, parouAuto = false;
     var pontos = document.createElement("div"); pontos.className = "carrossel-pontos um-pontos"; pontos.setAttribute("role", "group"); pontos.setAttribute("aria-label", "Escolher caso");
     pontos.innerHTML = itens.map(function (_, i) { return '<button type="button" class="ponto" aria-label="Caso ' + (i + 1) + '"' + (i ? "" : ' aria-current="true"') + "></button>"; }).join("");
     mq.parentNode.insertBefore(pontos, mq.nextSibling);
-    function vai(i) { atual = (i + n) % n; mq.scrollTo({ left: itens[atual].offsetLeft - faixa.offsetLeft, behavior: "smooth" }); marcaPonto(); }
+    function posicao(i) { return itens[i].offsetLeft - faixa.offsetLeft; }
+    function vai(i) { atual = (i + n) % n; mq.scrollTo({ left: posicao(atual), behavior: "smooth" }); marcaPonto(); }
     function marcaPonto() { Array.prototype.forEach.call(pontos.children, function (b, j) { b.toggleAttribute("aria-current", j === atual); }); }
-    Array.prototype.forEach.call(pontos.children, function (b, i) { b.addEventListener("click", function () { vai(i); reinicia(); }); });
+    // bolinha certa = caso mais perto da posição atual da rolagem
+    function lePosicao() {
+      var x = mq.scrollLeft, melhor = 0;
+      itens.forEach(function (_, i) { if (Math.abs(posicao(i) - x) < Math.abs(posicao(melhor) - x)) melhor = i; });
+      if (melhor !== atual) { atual = melhor; marcaPonto(); }
+    }
     var fim = null;
-    mq.addEventListener("scroll", function () { clearTimeout(fim); fim = setTimeout(function () {
-      var w = itens[0].getBoundingClientRect().width; atual = Math.round(mq.scrollLeft / (w + 12)); marcaPonto(); }, 120); }, { passive: true });
-    function reinicia() { clearInterval(timer); timer = setInterval(function () { if (!pausa && !document.hidden) vai(atual + 1); }, 4000); }
-    mq.addEventListener("touchstart", function () { pausa = true; }, { passive: true });
-    mq.addEventListener("touchend", function () { setTimeout(function () { pausa = false; }, 3000); }, { passive: true });
-    reinicia();
+    mq.addEventListener("scroll", function () { clearTimeout(fim); fim = setTimeout(lePosicao, 80); }, { passive: true });
+    // troca automática a cada 4 s; para de vez assim que a pessoa mexe (toque, arrasto, roda do mouse, bolinha ou teclado)
+    function paraAuto() { parouAuto = true; clearInterval(timer); }
+    ["touchstart", "pointerdown", "wheel", "focusin"].forEach(function (ev) { mq.addEventListener(ev, paraAuto, { passive: true }); });
+    Array.prototype.forEach.call(pontos.children, function (b, i) { b.addEventListener("click", function () { paraAuto(); vai(i); }); });
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timer = setInterval(function () { if (!parouAuto && !document.hidden) vai(atual + 1); }, 4000);
+    }
   }
 
   /* ---------- celular: "ler mais" nos textos longos ---------- */
@@ -556,98 +588,6 @@
   /* ---------- proteção básica das fotos de antes e depois ---------- */
   document.addEventListener("contextmenu", function (e) { if (e.target.closest(".protegida")) e.preventDefault(); });
   document.addEventListener("dragstart", function (e) { if (e.target.closest(".protegida")) e.preventDefault(); });
-
-  /* ---------- janela (modal) do formulário ---------- */
-  var modal = document.getElementById("modal-inscricao");
-  var modalOrigem = null;
-  function focaveis() { return Array.prototype.filter.call(modal.querySelectorAll("button, input, select, a[href]"), function (el) { return !el.hidden && el.offsetParent !== null; }); }
-  function abreForm(turma, origemEl) {
-    modalOrigem = origemEl || document.activeElement;
-    limpaForm();
-    if (turma) { var sel = document.getElementById("f-turma"); if (sel) sel.value = turma; }
-    modal.hidden = false;
-    document.body.classList.add("travado");
-    requestAnimationFrame(function () { modal.classList.add("aberto"); });
-    setTimeout(function () { var f = document.getElementById("f-nome"); if (f) f.focus({ preventScroll: true }); }, 60);
-  }
-  function fechaForm() {
-    modal.classList.remove("aberto");
-    document.body.classList.remove("travado");
-    setTimeout(function () { modal.hidden = true; }, 320);
-    if (modalOrigem && modalOrigem.focus) modalOrigem.focus({ preventScroll: true });
-  }
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest('a[href="#formulario"], .js-abre-form');
-    if (a) { e.preventDefault(); abreForm(a.getAttribute("data-turma"), a); return; }
-    if (e.target.closest("[data-fecha-modal]")) fechaForm();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (modal.hidden) return;
-    if (e.key === "Escape") { fechaForm(); return; }
-    if (e.key === "Tab") {
-      var f = focaveis(), i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-    }
-  });
-
-  /* ---------- formulário (envio provisório pelo WhatsApp) ---------- */
-  var form = document.getElementById("form-interesse");
-  var enviado = false; // trava: impede enviar duas vezes
-  function limpaForm() {
-    if (!form) return;
-    enviado = false;
-    form.reset();
-    form.querySelectorAll(".invalido").forEach(function (c) { c.classList.remove("invalido"); });
-    form.querySelector(".form-erro").hidden = true;
-    form.querySelector(".form-ok").hidden = true;
-    form.querySelector('button[type="submit"]').hidden = false;
-  }
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (enviado) return;
-      var erro = form.querySelector(".form-erro"), ok = form.querySelector(".form-ok"), primeiro = null;
-      form.querySelectorAll("input, select").forEach(function (c) {
-        if (c.name === "whatsapp") c.setCustomValidity(c.value.replace(/\D/g, "").length >= 10 ? "" : "Informe DDD e número.");
-        var valido = c.checkValidity();
-        if (c.type !== "radio" && c.type !== "checkbox") c.classList.toggle("invalido", !valido);
-        if (!valido && !primeiro) primeiro = c;
-      });
-      if (primeiro) { erro.hidden = false; primeiro.focus(); return; }
-      erro.hidden = true;
-      enviado = true;
-      if (!enviarFormulario(Object.fromEntries(new FormData(form)))) { enviado = false; return; }
-      form.querySelector('button[type="submit"]').hidden = true;
-      ok.hidden = false;
-    });
-    form.addEventListener("input", function (e) {
-      if (e.target.name === "whatsapp") e.target.setCustomValidity("");
-      if (e.target.checkValidity()) e.target.classList.remove("invalido"); });
-  }
-  // >>> PROVISÓRIO até o CRM: o lead vai para o WhatsApp comercial com os dados preenchidos <<<
-  // (quando o CRM entrar, trocar por um fetch para a URL do CRM)
-  var NUM_LEADS = "5562985150061";
-  var EXPERIENCIA = { sim: "Sim", nao: "Não", comecando: "Estou começando" };
-  function limpa(v, max) { return String(v == null ? "" : v).replace(/[\u0000-\u001F\u007F]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max); }
-  function enviarFormulario(dados) {
-    var linhas = [
-      "Olá! Quero receber informações sobre a Formação Protocolo NatureFace.",
-      "",
-      "Nome: " + limpa(dados.nome, 80),
-      "WhatsApp: " + limpa(dados.whatsapp, 20),
-      "E-mail: " + limpa(dados.email, 100),
-      "Cidade/Estado: " + limpa(dados.cidade, 60),
-      "Profissão: " + (limpa(dados.profissao, 60) || "Não informada"),
-      "Já atua com procedimentos faciais: " + (EXPERIENCIA[dados.experiencia] || "Não informado"),
-      "Turma: " + (dados.turma === "ainda nao sei" ? "Ainda não sei" : (limpa(dados.turma, 60) || "Não informada"))
-    ];
-    var url = "https://wa.me/" + NUM_LEADS + "?text=" + encodeURIComponent(linhas.join("\n"));
-    var janela = window.open(url, "_blank");
-    if (janela) janela.opener = null;
-    else location.href = url; // pop-up bloqueado: abre na mesma aba
-    return true;
-  }
 
   /* ---------- entradas ao rolar ---------- */
   if (/estatico/.test(location.search)) document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = "eager"; });

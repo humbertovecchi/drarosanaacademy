@@ -26,8 +26,9 @@
   <link rel="apple-touch-icon" href="imagens/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css?v=20261209q">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="videos/pratica-turma-poster.webp" fetchpriority="high">
+  <link rel="stylesheet" href="estilo.css?v=20261209w">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -37,38 +38,44 @@
 <!-- ================= TOPO ================= -->
 <header class="topo textura" id="topo">
   <div class="topo-in">
-    <a class="marca marca-topo" href="#inicio" aria-label="Protocolo NatureFace, voltar ao início">
+    <a class="marca marca-topo" href="#topo" aria-label="Protocolo NatureFace, voltar ao início">
       <span class="marca-protocolo" aria-hidden="true">Protocolo</span>
-      <img src="imagens/logo-natureface-ouro.webp" alt="" width="1600" height="405">
+      <img src="imagens/logo-natureface-ouro.webp" alt="" width="1100" height="279">
     </a>
     <nav class="topo-nav" id="menu" aria-label="Seções da página">
-      <ul data-lista="menu"></ul>
+      <ul data-lista="menu">
+        <li><a href="#protocolo">O Protocolo</a></li>
+        <li><a href="#dra-rosana">A Dra. Rosana</a></li>
+        <li><a href="#antes-depois">Resultados</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#investimento">Turmas e condições</a></li>
+      </ul>
     </nav>
-    <a class="btn btn-ouro btn-topo" href="#formulario" data-c="menu.botao"></a>
+    <a class="btn btn-ouro btn-topo js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="menu.botao">Quero participar</a>
     <button class="topo-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
 <main id="principal">
 
-<!-- ================= 0. VÍDEO DE ABERTURA (prática em paciente modelo) ================= -->
+<!-- ================= 0. ABERTURA: logo + vídeo da prática, com os textos principais ("Regenerar e reconectar") ================= -->
 <!-- Vídeo vertical 720 x 1280: o quadro segue a mesma proporção (9:16) e usa "contain", nada é cortado. -->
 <section class="topo-video textura" id="topo-video" aria-labelledby="tv-titulo">
   <div class="tv-in">
     <div class="tv-marca">
       <div class="marca marca-hero surge" role="img" aria-label="Protocolo NatureFace">
         <span class="marca-protocolo" aria-hidden="true">Protocolo</span>
-        <img src="imagens/logo-natureface-ouro.webp" alt="" width="1600" height="405" fetchpriority="high">
+        <img src="imagens/logo-natureface-ouro.webp" alt="" width="1100" height="279" fetchpriority="high">
         <span class="fio" aria-hidden="true"></span>
       </div>
     </div>
     <div class="tv-cabeca">
-      <p class="tv-selo" data-c="videoTopo.selo"></p>
-      <h2 class="tv-titulo ouro-grad" id="tv-titulo" data-c="videoTopo.titulo"></h2>
+      <h1 class="tv-titulo ouro-grad" id="tv-titulo" data-c="banner.titulo">Regenerar e reconectar.</h1>
+      <p class="tv-complemento" data-c="banner.tituloComplemento">A estética que respeita a biologia da pele.</p>
     </div>
     <figure class="tv-video">
       <div class="tv-quadro" data-video-topo>
-        <video muted autoplay loop playsinline webkit-playsinline preload="auto" poster="videos/pratica-turma-poster.webp" width="720" height="1280" aria-label="Vídeo: alunas em prática do protocolo em paciente modelo, com a Dra. Rosana">
+        <video muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="videos/pratica-turma-poster.webp" width="720" height="1280" aria-label="Vídeo: alunas em prática do protocolo em paciente modelo, com a Dra. Rosana">
           <source src="videos/pratica-turma.mp4" type="video/mp4">
           <source src="videos/pratica-turma.webm" type="video/webm">
         </video>
@@ -76,32 +83,32 @@
     </figure>
     <div class="tv-texto">
       <span class="fio fio-esq" aria-hidden="true"></span>
-      <p class="tv-sub" data-c="videoTopo.texto"></p>
+      <p class="tv-sub"><strong data-c="banner.nomeFormacao">Formação Protocolo NatureFace®</strong> <span data-c="banner.subtitulo">Aprenda com a Dra. Rosana Vecchi Caldas um protocolo de rejuvenescimento facial regenerativo, da consulta ao pós-procedimento. Ciência, segurança e precisão em cada etapa.</span></p>
       <div class="tv-acoes">
-        <a class="btn btn-ouro" href="#formulario" data-c="videoTopo.botao"></a>
-        <a class="btn btn-linha" href="#inicio" data-c="videoTopo.botaoConhecer"></a>
+        <a class="btn btn-ouro js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="banner.botaoPrincipal">Quero garantir minha vaga</a>
+        <a class="btn btn-linha js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE." target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><use href="#icone-wa"/></svg>
+          <span data-c="banner.botaoWhatsapp">Falar com a equipe no WhatsApp</span>
+        </a>
       </div>
+      <p class="tv-apoio" data-c="banner.linhaApoio">Próxima turma: 15 e 16 de janeiro de 2027 · Presencial</p>
     </div>
   </div>
 </section>
 
-<!-- ================= 1. BANNER ================= -->
+<!-- ================= 1. BANNER (foto da Dra. Rosana + textos da prática em paciente modelo) ================= -->
 <section class="hero textura" id="inicio" aria-labelledby="hero-titulo">
   <div class="hero-in">
     <div class="hero-texto">
-      <h1 class="hero-titulo linhas" id="hero-titulo">
-        <span class="linha"><span data-linha style="--i:0" class="ouro-grad" data-c="banner.titulo"></span></span>
-      </h1>
-      <p class="hero-complemento linhas"><span class="linha"><span data-linha style="--i:1" data-c="banner.tituloComplemento"></span></span></p>
-      <p class="hero-sub surge"><strong data-c="banner.nomeFormacao"></strong> <span data-c="banner.subtitulo"></span></p>
+      <p class="tv-selo surge" data-c="videoTopo.selo"></p>
+      <h2 class="hero-titulo linhas" id="hero-titulo">
+        <span class="linha"><span data-linha style="--i:0" class="ouro-grad" data-c="videoTopo.titulo"></span></span>
+      </h2>
+      <p class="hero-complemento linhas"><span class="linha"><span data-linha style="--i:1" data-c="videoTopo.texto"></span></span></p>
       <div class="hero-acoes surge">
-        <a class="btn btn-ouro" href="#formulario" data-c="banner.botaoPrincipal"></a>
-        <a class="btn btn-linha js-wa" href="#">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><use href="#icone-wa"/></svg>
-          <span data-c="banner.botaoWhatsapp"></span>
-        </a>
+        <a class="btn btn-ouro js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="videoTopo.botao"></a>
+        <a class="btn btn-linha" href="#protocolo" data-c="videoTopo.botaoConhecer"></a>
       </div>
-      <p class="hero-apoio surge" data-c="banner.linhaApoio"></p>
       <p class="hero-mais" data-c="banner.destaqueFoto"></p>
     </div>
     <figure class="hero-foto">
@@ -131,7 +138,7 @@
   <div class="protocolo-fecho">
     <span class="fio" aria-hidden="true"></span>
     <p class="frase revela" data-c="protocolo.fechamento"></p>
-    <a class="btn btn-marsala revela" href="#formulario" data-c="protocolo.botao"></a>
+    <a class="btn btn-marsala revela js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="protocolo.botao"></a>
   </div>
 </section>
 
@@ -163,7 +170,7 @@
         <p class="dra-frase">“<span data-c="draRosana.citacao"></span>” <span class="dra-assina">Dra. Rosana Vecchi Caldas</span></p>
       </div>
       <div class="dra-acoes revela">
-        <a class="btn btn-marsala" href="#formulario" data-c="draRosana.botao"></a>
+        <a class="btn btn-marsala js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="draRosana.botao"></a>
       </div>
     </div>
   </div>
@@ -177,7 +184,7 @@
       <h2 class="titulo-grande ouro-grad revela" id="trat-titulo" data-c="tratamentos.protocolosTitulo"></h2>
       <span class="fio fio-esq revela" aria-hidden="true"></span>
       <p class="trat-apoio revela" data-c="tratamentos.protocolosApoio"></p>
-      <a class="btn btn-ouro revela" href="#formulario" data-c="tratamentos.botao"></a>
+      <a class="btn btn-ouro revela js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="tratamentos.botao"></a>
     </div>
     <ol class="trat-cards" data-lista="tratamentos.protocolos"></ol>
   </div>
@@ -233,7 +240,7 @@
   <div class="marquee marquee-dep" data-marquee aria-label="Mensagens das alunas">
     <div class="marquee-faixa" data-lista="depoimentos.prints"></div>
   </div>
-  <div class="centro"><a class="btn btn-marsala revela" href="#formulario" data-c="depoimentos.botao"></a></div>
+  <div class="centro"><a class="btn btn-marsala revela js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="depoimentos.botao"></a></div>
 </section>
 
 <!-- ================= 8. EXPERIÊNCIA PRESENCIAL ================= -->
@@ -259,7 +266,7 @@
       <p class="rotulo revela" data-c="rotulos.incluso"></p>
       <h2 class="titulo-sec revela" id="inc-titulo" data-c="incluso.titulo"></h2>
       <span class="fio fio-esq revela" aria-hidden="true"></span>
-      <a class="btn btn-marsala revela" href="#formulario" data-c="incluso.botao"></a>
+      <a class="btn btn-marsala revela js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="incluso.botao"></a>
     </div>
     <div class="incluso-cards">
       <article class="inc-card revela">
@@ -303,26 +310,9 @@
     <div class="cond-texto">
       <p class="inv-texto revela" data-c="investimento.texto"></p>
       <p class="inv-detalhe revela" data-c="investimento.detalhe"></p>
-      <a class="btn btn-ouro js-wa revela" href="#">
+      <a class="btn btn-ouro js-wa revela" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE." target="_blank" rel="noopener">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><use href="#icone-wa"/></svg>
         <span data-c="investimento.botao"></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 10. INSCRIÇÃO (o formulário abre em janela) ================= -->
-<section class="sec formulario" id="formulario" aria-labelledby="form-titulo">
-  <div class="cabeca">
-    <p class="rotulo revela" data-c="rotulos.formulario"></p>
-    <h2 class="titulo-sec revela" id="form-titulo" data-c="formulario.titulo"></h2>
-    <span class="fio revela" aria-hidden="true"></span>
-    <p class="cabeca-sub revela" data-c="formulario.texto"></p>
-    <div class="form-acoes revela">
-      <button class="btn btn-ouro js-abre-form" type="button" data-c="formulario.botaoAbrir"></button>
-      <a class="btn btn-wa js-wa" href="#">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><use href="#icone-wa"/></svg>
-        <span data-c="formulario.botaoWhatsapp"></span>
       </a>
     </div>
   </div>
@@ -337,8 +327,8 @@
       <span class="fio fio-esq revela" aria-hidden="true"></span>
       <p class="faq-apoio revela" data-c="faq.apoio"></p>
       <div class="faq-botoes revela">
-        <a class="btn btn-ouro js-wa" href="#"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><use href="#icone-wa"/></svg><span data-c="faq.botaoWhatsapp"></span></a>
-        <a class="btn btn-linha-escura" href="#formulario" data-c="faq.botaoInscricao"></a>
+        <a class="btn btn-ouro js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><use href="#icone-wa"/></svg><span data-c="faq.botaoWhatsapp"></span></a>
+        <a class="btn btn-linha-escura js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="faq.botaoInscricao"></a>
       </div>
     </div>
     <div class="faq-lista" data-lista="faq.itens"></div>
@@ -352,7 +342,7 @@
     <h2 class="cta-titulo ouro-grad revela" id="cta-titulo" data-c="ctaFinal.titulo"></h2>
     <span class="fio revela" aria-hidden="true"></span>
     <p class="cabeca-sub revela" data-c="ctaFinal.texto"></p>
-    <a class="btn btn-ouro btn-grande revela" href="#formulario" data-c="ctaFinal.botao"></a>
+    <a class="btn btn-ouro btn-grande revela js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE.%20Pode%20me%20contar%20sobre%20as%20pr%C3%B3ximas%20turmas%20e%20como%20garantir%20minha%20vaga%3F" target="_blank" rel="noopener" data-wa="vaga" data-c="ctaFinal.botao"></a>
   </div>
 </section>
 
@@ -361,70 +351,16 @@
 <!-- ================= RODAPÉ ================= -->
 <footer class="rodape">
   <p class="rodape-linha">
-    <span class="rl-grupo"><span>© <span class="js-ano">2026</span> <span data-c="contato.empresa"></span></span><span>CNPJ <span data-c="contato.cnpj"></span></span></span>
-    <span class="rl-grupo"><a class="js-wa" href="#">WhatsApp <span data-c="contato.whatsappExibicao"></span></a><a class="js-insta" href="#"><span data-c="contato.instagram"></span></a></span>
+    <span class="rl-grupo"><span>© <span class="js-ano">2026</span> <span data-c="contato.empresa">NatureFace Academy</span></span><span>CNPJ <span data-c="contato.cnpj">65.972.495/0001-66</span></span></span>
+    <span class="rl-grupo"><a class="js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE." target="_blank" rel="noopener">WhatsApp <span data-c="contato.whatsappExibicao">(62) 98515-0061</span></a><a class="js-insta" href="https://www.instagram.com/dra.rosanaa/" target="_blank" rel="noopener"><span data-c="contato.instagram">@dra.rosanaa</span></a><a class="js-privacidade" href="politica-de-privacidade.html">Política de Privacidade</a></span>
   </p>
 </footer>
 
 <!-- Botão flutuante de WhatsApp -->
-<a class="wa-flutuante js-wa" href="#" aria-label="Falar com a equipe no WhatsApp">
+<a class="wa-flutuante js-wa" href="https://wa.me/5562985150061?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Forma%C3%A7%C3%A3o%20Protocolo%20NatureFace%C2%AE." target="_blank" rel="noopener" aria-label="Falar com a equipe no WhatsApp">
   <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><use href="#icone-wa"/></svg>
 </a>
 
-
-<!-- Janela do formulário de inscrição -->
-<div class="modal" id="modal-inscricao" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
-  <div class="modal-fundo" data-fecha-modal></div>
-  <div class="modal-painel" role="document">
-    <button class="modal-x" type="button" aria-label="Fechar formulário" data-fecha-modal>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
-    </button>
-    <p class="rotulo" data-c="rotulos.formulario"></p>
-    <h2 class="modal-titulo" id="modal-titulo" data-c="formulario.titulo"></h2>
-    <p class="modal-texto" data-c="formulario.texto"></p>
-    <form class="form" id="form-interesse" novalidate>
-      <div class="campo-form largo">
-        <label for="f-nome">Nome completo</label>
-        <input id="f-nome" name="nome" type="text" maxlength="80" autocomplete="name" required>
-      </div>
-      <div class="campo-form">
-        <label for="f-whats">WhatsApp</label>
-        <input id="f-whats" name="whatsapp" type="tel" maxlength="20" pattern="[0-9\(\)\+\-\s]{10,20}" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required>
-      </div>
-      <div class="campo-form">
-        <label for="f-email">E-mail</label>
-        <input id="f-email" name="email" type="email" maxlength="100" autocomplete="email" required>
-      </div>
-      <div class="campo-form">
-        <label for="f-cidade">Cidade / Estado</label>
-        <input id="f-cidade" name="cidade" type="text" maxlength="60" autocomplete="address-level2" required>
-      </div>
-      <div class="campo-form">
-        <label for="f-prof">Profissão</label>
-        <select id="f-prof" name="profissao" required data-lista="formulario.profissoes"></select>
-      </div>
-      <div class="campo-form">
-        <label for="f-turma">Qual turma te interessa?</label>
-        <select id="f-turma" name="turma" data-lista="formulario.turmas"></select>
-      </div>
-      <fieldset class="campo-form largo">
-        <legend>Já atua com procedimentos faciais?</legend>
-        <div class="opcoes">
-          <label><input type="radio" name="experiencia" value="sim" required> Sim</label>
-          <label><input type="radio" name="experiencia" value="nao"> Não</label>
-          <label><input type="radio" name="experiencia" value="comecando"> Estou começando</label>
-        </div>
-      </fieldset>
-      <label class="consentimento largo">
-        <input type="checkbox" name="consentimento" required>
-        <span>Aceito receber contato da equipe NatureFace e concordo com a <a class="js-privacidade" href="#">Política de Privacidade</a>.</span>
-      </label>
-      <p class="form-erro largo" role="alert" hidden>Confira os campos destacados.</p>
-      <button class="btn btn-ouro largo" type="submit" data-c="formulario.botao"></button>
-      <p class="form-ok largo" role="status" hidden data-c="formulario.mensagemEnviado"></p>
-    </form>
-  </div>
-</div>
 
 <!-- Lightbox (ampliação de fotos e vídeos) -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden>
@@ -447,7 +383,7 @@
   <symbol id="icone-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.450 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.150h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.990-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.24 3.74.59.26 1.050.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.070.14-1.18-.06-.1-.22-.16-.47-.29Z"/></symbol>
 </svg>
 
-<script src="conteudo.js?v=20261209q"></script>
-<script src="script.js?v=20261209q"></script>
+<script src="conteudo.js?v=20261209w" defer></script>
+<script src="script.js?v=20261209x" defer></script>
 </body>
 </html>

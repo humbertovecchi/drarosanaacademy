@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; }
 /* ------------------------------------------------- linguagem da marca */
 .textura {
   background-color: var(--marsala-fundo);
-  background-image: url("imagens/textura-papel.png");
+  background-image: url("imagens/textura-papel.png"); background-image: image-set(url("imagens/textura-papel.webp") type("image/webp"), url("imagens/textura-papel.png") type("image/png"));
   background-size: 320px 320px;
 }
 .escuro { color: var(--claro); }
@@ -124,9 +124,7 @@ button { font: inherit; color: inherit; }
 .btn-linha:hover { border-color: var(--ouro); background: rgba(201, 163, 91, .08); }
 .btn-linha-escura { border-color: var(--marsala); color: var(--marsala); background: transparent; }
 .btn-linha-escura:hover { background: var(--marsala); color: var(--claro); }
-.btn-wa { background: var(--marsala-fundo); color: var(--claro); }
-.btn-wa:hover { background: var(--marsala); }
-.btn-wa svg, .btn-linha svg { color: var(--ouro); flex: none; }
+.btn-linha svg { color: var(--ouro); flex: none; }
 .btn-grande { min-height: 60px; padding-inline: 40px; }
 
 /* ------------------------------------------------- topo */
@@ -271,7 +269,7 @@ button { font: inherit; color: inherit; }
 .aba-num { grid-row: span 2; font-family: var(--display); font-size: 34px; line-height: 1; color: var(--ouro-texto); }
 .aba-nome { font-family: var(--display); font-size: 20px; line-height: 1.2; }
 .aba-mod { font-size: 13px; color: var(--tinta-suave); margin-top: 2px; }
-.aba[aria-selected="true"] { background: var(--marsala-fundo) url("imagens/textura-papel.png"); background-size: 320px; border-color: var(--marsala-fundo); color: var(--claro); }
+.aba[aria-selected="true"] { background: var(--marsala-fundo) url("imagens/textura-papel.png"); background-image: image-set(url("imagens/textura-papel.webp") type("image/webp"), url("imagens/textura-papel.png") type("image/png")); background-size: 320px; border-color: var(--marsala-fundo); color: var(--claro); }
 .aba[aria-selected="true"] .aba-num { background: var(--ouro-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .aba[aria-selected="true"] .aba-mod { color: var(--claro-suave); }
 .etapas-paineis { grid-column: 5 / -1; }
@@ -386,32 +384,7 @@ button { font: inherit; color: inherit; }
 .inv-texto { font-family: var(--display); font-style: italic; font-size: var(--t-frase); line-height: 1.4; max-width: 34ch; }
 .inv-detalhe { margin: 14px 0 28px; color: var(--claro-suave); max-width: 44ch; font-weight: 300; }
 
-/* ------------------------------------------------- 10. formulário */
-.formulario .grade { align-items: start; row-gap: 40px; }
-.form-lado { grid-column: 1 / 5; }
-.form-texto { max-width: 34ch; margin-bottom: 28px; }
-.form { grid-column: 6 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px var(--gap); padding: clamp(24px, 3.2vw, 48px); background: var(--papel-2); border-top: 2px solid var(--ouro); }
-.largo { grid-column: 1 / -1; }
-.campo-form { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
-.campo-form label, .campo-form legend { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--tinta-suave); padding: 0; }
-.opcional { text-transform: none; letter-spacing: 0; font-weight: 400; }
-.form input[type=text], .form input[type=tel], .form input[type=email], .form select {
-  width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--tinta);
-  background: var(--papel); border: 1px solid #DCCBAE; border-radius: 0; appearance: none; -webkit-appearance: none; transition: border-color .2s ease;
-}
-.form select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%238A6629' stroke-width='1.4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
-.form input:hover, .form select:hover { border-color: var(--ouro); }
-.form input:focus, .form select:focus { outline: none; border-color: var(--marsala); }
-.form .invalido { border-color: #A3283A !important; }
-.opcoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-.opcoes label { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 16px; background: var(--papel); border: 1px solid #DCCBAE; cursor: pointer; font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--tinta); }
-.opcoes input, .consentimento input { accent-color: var(--marsala); width: 18px; height: 18px; margin: 0; flex: none; }
-.consentimento { display: flex; gap: 12px; align-items: flex-start; font-size: var(--t-pequeno); cursor: pointer; }
-.consentimento input { margin-top: 3px; }
-.form .btn { min-height: 56px; }
-.form button[hidden], .btn[hidden] { display: none !important; }
-.form-erro { color: #A3283A; font-size: var(--t-pequeno); }
-.form-ok { background: var(--marsala); color: var(--claro); padding: 18px 22px; font-family: var(--display); font-style: italic; font-size: 20px; }
+.btn[hidden] { display: none !important; }
 
 /* ------------------------------------------------- FAQ (sanfona) */
 .faq { background: var(--papel-2); }
@@ -469,7 +442,7 @@ button { font: inherit; color: inherit; }
 .lb-nav { width: 56px; height: 56px; margin-inline: auto; background: none; border: 0; color: var(--claro); cursor: pointer; display: grid; place-items: center; transition: color .2s ease; }
 .lb-nav:hover { color: var(--ouro); }
 .lb-ant { grid-column: 1; } .lb-prox { grid-column: 3; }
-body.travado { overflow: hidden; }
+html.travado { overflow: hidden; } /* trava no html, igual ao menu */
 
 /* ------------------------------------------------- movimento */
 .linhas .linha { display: block; overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; }
@@ -526,7 +499,7 @@ body.travado { overflow: hidden; }
   .incluso-col:nth-child(2) { grid-column: 1 / 7; }
   .incluso-col:last-child { grid-column: 7 / -1; }
   .turmas-lado, .turmas-lista, .cond-lado, .cond-texto { grid-column: 1 / -1; }
-  .form-lado, .form, .faq-lado, .faq-lista { grid-column: 1 / -1; }
+  .faq-lado, .faq-lista { grid-column: 1 / -1; }
   .faq-lado { margin-bottom: 28px; }
 }
 
@@ -602,8 +575,6 @@ body.travado { overflow: hidden; }
   .turma { padding: 32px 20px 24px; }
   .cond-texto .btn { width: 100%; }
 
-  .form { grid-template-columns: 1fr; }
-  .form-lado .btn { width: 100%; }
   .faq-lista summary { font-size: 19px; }
   .faq-lado .btn { width: 100%; }
 
@@ -621,31 +592,6 @@ body.travado { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .carrossel-trilho { transition: none; } }
 .turmas-texto:empty, p:empty { display: none; }
 
-/* ------------------------------------------------- inscrição + janela do formulário */
-.formulario .cabeca { max-width: 760px; }
-.form-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
-.modal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 24px; }
-.modal[hidden] { display: none; }
-.modal-fundo { position: absolute; inset: 0; background: rgba(28, 8, 12, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .32s ease; }
-.modal-painel {
-  position: relative; width: min(760px, 100%); max-height: calc(100svh - 48px); overflow-y: auto; overscroll-behavior: contain;
-  background: var(--papel); border-top: 2px solid var(--ouro); padding: clamp(28px, 4vw, 52px);
-  box-shadow: 0 30px 80px -20px rgba(20, 5, 8, .6);
-  opacity: 0; transform: translateY(18px) scale(.985); transition: opacity .32s ease, transform .45s var(--ease);
-}
-.modal.aberto .modal-fundo { opacity: 1; }
-.modal.aberto .modal-painel { opacity: 1; transform: none; }
-.modal-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 1px solid transparent; color: var(--marsala); cursor: pointer; transition: border-color .25s ease; }
-.modal-x:hover { border-color: var(--borda-ouro); }
-.modal-titulo { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3vw, 42px); line-height: 1.1; letter-spacing: -.02em; }
-.modal-texto { margin: 10px 0 26px; color: var(--tinta-suave); max-width: 52ch; }
-.modal .form { padding: 0; background: none; border: 0; margin: 0; }
-@media (max-width: 720px) {
-  .modal { padding: 0; place-items: end stretch; }
-  .modal-painel { width: 100%; max-height: 100svh; height: 100svh; padding: 56px 20px 28px; border-top-width: 2px; transform: translateY(40px); }
-  .form-acoes .btn { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) { .modal-fundo, .modal-painel { transition: none; } }
 .rodape-contato a > span:first-child { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .rodape-contato svg { color: var(--ouro); }
 .dra-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 32px; }
@@ -679,7 +625,7 @@ html { overflow-x: clip; }
 /* ===== legibilidade: didone só em títulos curtos; frases, datas e números em serifa robusta ===== */
 :root { --leitura: "Playfair Display", Georgia, serif; }
 .frase, .cabeca-sub, .principios-intro, .exp-texto, .inv-texto, .dra-citacao p, .dra-frase, .dep-prints-titulo,
-.hero-complemento, .hero-foto figcaption, .aviso, .form-ok, .faq-lista summary, .dep-texto blockquote,
+.hero-complemento, .hero-foto figcaption, .aviso, .faq-lista summary, .dep-texto blockquote,
 .dra-destaques li, .beneficios-lista strong, .trat-card h3, .painel-cab h3, .aba-nome, .caso-leg span:first-child, .dra-insta, .rodape-contato a > span:last-child {
   font-family: var(--leitura); letter-spacing: 0;
 }
@@ -751,7 +697,7 @@ html { overflow-x: clip; }
 
 .turma, .turma > * { text-align: center; }
 .turma-formato { width: 100%; }
-.inc-card.inc-pratica { background: var(--marsala-fundo) url("imagens/textura-papel.png"); background-size: 320px 320px; }
+.inc-card.inc-pratica { background: var(--marsala-fundo) url("imagens/textura-papel.png"); background-image: image-set(url("imagens/textura-papel.webp") type("image/webp"), url("imagens/textura-papel.png") type("image/png")); background-size: 320px 320px; }
 .resultados-aviso:not(:has(p)) { display: none; }
 
 /* ===== rodapé em uma linha ===== */
@@ -862,7 +808,7 @@ details summary:focus:not(:focus-visible) { outline: none; }
 .inc-pratica-midia video { object-position: 50% 22%; }
 
 /* ===== card da prática: vídeo limpo em cima, texto embaixo (sem sobrepor) ===== */
-.inc-card.inc-pratica { aspect-ratio: auto; display: flex; flex-direction: column; background: var(--marsala-fundo) url("imagens/textura-papel.png"); background-size: 320px 320px; }
+.inc-card.inc-pratica { aspect-ratio: auto; display: flex; flex-direction: column; background: var(--marsala-fundo) url("imagens/textura-papel.png"); background-image: image-set(url("imagens/textura-papel.webp") type("image/webp"), url("imagens/textura-papel.png") type("image/png")); background-size: 320px 320px; }
 .inc-pratica::after { content: none; display: none; }
 .inc-pratica-midia { position: relative; inset: auto; aspect-ratio: 3 / 4; width: 100%; overflow: hidden; }
 .inc-pratica-midia video, .inc-pratica-midia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
@@ -922,13 +868,15 @@ body.travado .wa-flutuante, body.menu-aberto .wa-flutuante { opacity: 0; pointer
   /* menu em painel de tela cheia */
   .topo.aberto .topo-nav {
     position: fixed; left: 0; right: 0; top: 64px; bottom: 0; height: auto; overflow-y: auto;
-    background: var(--marsala-noite) url("imagens/textura-papel.png"); background-size: 320px;
+    background: var(--marsala-noite) url("imagens/textura-papel.png"); background-image: image-set(url("imagens/textura-papel.webp") type("image/webp"), url("imagens/textura-papel.png") type("image/png")); background-size: 320px;
     padding: 18px var(--margem) calc(32px + env(safe-area-inset-bottom)); box-shadow: none; border: 0;
   }
   .topo.aberto .topo-nav a { font-family: var(--leitura); font-size: 22px; letter-spacing: 0; text-transform: none; padding: 16px 0; min-height: 56px; display: flex; align-items: center; color: var(--claro); border-bottom: 1px solid rgba(201, 163, 91, .18); }
   .topo.aberto .topo-nav a.ativo { color: var(--ouro-claro); border-left: 0; padding-left: 0; }
   .topo.aberto .topo-nav a.ativo::before { content: ""; width: 18px; height: 1px; background: var(--ouro); margin-right: 12px; }
-  body.menu-aberto { overflow: hidden; }
+  /* trava a rolagem no html (no body quebrava o topo fixo quando a página já estava rolada) */
+  html.menu-aberto { overflow: hidden; }
+  .topo.aberto .topo-nav { overscroll-behavior: contain; }
   .topo-in { height: 64px; }
 }
 
@@ -987,17 +935,11 @@ body.travado .wa-flutuante, body.menu-aberto .wa-flutuante { opacity: 0; pointer
   .inc-pratica-texto { padding: 20px; }
 
   /* turmas, FAQ, rodapé */
-  .turma .btn, .faq-botoes .btn, .cond-texto .btn, .centro .btn, .form-acoes .btn { width: 100%; }
+  .turma .btn, .faq-botoes .btn, .cond-texto .btn, .centro .btn { width: 100%; }
   .faq-lista summary { min-height: 56px; }
   .rodape { padding: 20px var(--margem) calc(84px + env(safe-area-inset-bottom)); }
   .rodape-linha { flex-direction: column; align-items: center; gap: 6px; }
   .rodape-linha > .rl-grupo + .rl-grupo::before { content: none; }
-
-  /* modal do formulário: tela cheia com rolagem interna */
-  .modal-painel { height: 100svh; max-height: 100svh; padding: 56px 20px calc(28px + env(safe-area-inset-bottom)); }
-  .modal-x { width: 48px; height: 48px; top: 8px; right: 8px; }
-  .form input[type=text], .form input[type=tel], .form input[type=email], .form select { font-size: 16px; min-height: 52px; }
-  .form .btn[type=submit] { position: sticky; bottom: 0; }
 
   .wa-flutuante { width: 52px; height: 52px; }
   .wa-flutuante svg { width: 26px; height: 26px; }
@@ -1014,7 +956,6 @@ body.travado .wa-flutuante, body.menu-aberto .wa-flutuante { opacity: 0; pointer
 .topo { will-change: auto; transform: none; }
 .topo.escondido { transform: translateY(-100%); }
 .topo.aberto { transform: none !important; }
-.modal .form .btn[type=submit] { box-shadow: 0 -12px 16px -4px var(--papel); }
 @media (min-width: 721px) and (max-width: 1100px) {
   .dra .grade { row-gap: 48px; }
   .dra-foto { grid-column: 1 / 7 !important; position: relative !important; top: auto; }
@@ -1086,8 +1027,12 @@ body.travado .wa-flutuante, body.menu-aberto .wa-flutuante { opacity: 0; pointer
 
   /* Casos: um por vez, com bolinhas */
   #resultados .cabeca-sub { display: none; }
-  .marquee.um-por-vez { scroll-snap-type: x mandatory; padding-inline: var(--margem); scroll-padding-inline: var(--margem); }
-  .marquee.um-por-vez .marquee-item { width: calc(100vw - 2 * var(--margem)); scroll-snap-align: start; }
+  /* rola de verdade (aceita arrastar com o dedo) e o espaço entre os casos é igual à margem: o vizinho não aparece na borda */
+  .marquee.um-por-vez { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding-inline: var(--margem); scroll-padding-inline: var(--margem);
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+  .marquee.um-por-vez::-webkit-scrollbar { display: none; }
+  .marquee.um-por-vez .marquee-faixa { gap: var(--margem); animation: none !important; transform: none !important; }
+  .marquee.um-por-vez .marquee-item { width: calc(100vw - 2 * var(--margem)); scroll-snap-align: start; scroll-snap-stop: always; }
   .um-pontos { display: flex; justify-content: center; margin-top: 16px; }
 
   /* Depoimentos: só a faixa */
@@ -1105,10 +1050,8 @@ body.travado .wa-flutuante, body.menu-aberto .wa-flutuante { opacity: 0; pointer
   .inv-detalhe, .turmas-texto { display: none; }
   .cond-texto .inv-texto { margin-bottom: 24px; }
 
-  /* Inscrição e FAQ sem botões repetidos */
+  /* FAQ sem botões repetidos */
   .faq-apoio, .faq-botoes { display: none !important; }
-  .formulario .cabeca-sub { display: none; }
-  .form-acoes .btn-wa { display: none; }
   .cta .cabeca-sub { display: none; }
 }
 
@@ -1166,7 +1109,7 @@ body.travado .wa-flutuante, body.menu-aberto .wa-flutuante { opacity: 0; pointer
 .ad-trilho:focus-visible { outline-offset: -2px; }
 .ad-card {
   position: relative; margin: 0; padding: clamp(14px, 1.4vw, 20px) clamp(14px, 1.4vw, 20px) 0;
-  background: var(--marsala-fundo) url("imagens/textura-papel.png"); background-size: 320px 320px;
+  background: var(--marsala-fundo) url("imagens/textura-papel.png"); background-image: image-set(url("imagens/textura-papel.webp") type("image/webp"), url("imagens/textura-papel.png") type("image/png")); background-size: 320px 320px;
   box-shadow: 0 24px 50px -32px rgba(42, 17, 22, .55);
 }
 .ad-card::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--borda-ouro); pointer-events: none; }
@@ -1268,3 +1211,88 @@ body.travado .wa-flutuante, body.menu-aberto .wa-flutuante { opacity: 0; pointer
 /* vídeo "Apresentação do protocolo": moldura alinhada, igual à do topo (fio dourado + respiro vinho) */
 .video-in.video-vertical { border: 10px solid var(--marsala-noite); outline: 1px solid rgba(201, 163, 91, .55); outline-offset: 0; box-shadow: 0 34px 60px -34px rgba(42, 17, 22, .55); }
 @media (max-width: 720px) { .video-in.video-vertical { border-width: 8px; box-shadow: 0 24px 40px -26px rgba(42, 17, 22, .5); } }
+/* a borda de 10/8 px fica FORA da área 9:16 (content-box): o vídeo (720 x 1280) preenche o quadro inteiro, sem faixas pretas */
+.video-in.video-vertical { box-sizing: content-box; width: min(calc(100% - 20px), 340px); }
+@media (max-width: 768px) { .video-in.video-vertical { width: min(calc(100% - 20px), 300px); } }
+@media (max-width: 720px) { .video-in.video-vertical { width: min(calc(100% - 16px), 304px); } }
+
+/* =====================================================================
+   Textos trocados (dez/2026): o topo (logo + vídeo) leva os textos
+   principais ("Regenerar e reconectar"); o banner leva os da prática.
+   ===================================================================== */
+.tv-titulo { margin-top: 0; font-size: clamp(42px, 3.8vw, 58px); max-width: 14ch; }
+.tv-complemento { margin-top: 14px; font-family: var(--display); font-style: italic; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.3; color: var(--claro); max-width: 26ch; text-wrap: balance; }
+.tv-sub { font-family: var(--sans); font-style: normal; font-weight: 300; font-size: 17px; line-height: 1.6; color: var(--claro-suave); max-width: 46ch; }
+.tv-sub strong { color: var(--claro); font-weight: 500; }
+.tv-acoes { flex-wrap: wrap; }
+.tv-apoio { margin-top: 20px; font-size: var(--t-pequeno); color: var(--claro-suave); }
+.hero-texto .tv-selo { margin-bottom: 4px; }
+.hero-titulo { text-wrap: balance; }
+@media (max-width: 720px) {
+  .tv-titulo { max-width: none; font-size: clamp(32px, 9vw, 40px); }
+  .tv-complemento { margin: 10px auto 0; font-size: clamp(18px, 5vw, 21px); }
+  .tv-sub { font-size: 16px; }
+  .tv-apoio { margin-top: 14px; }
+  .hero-texto .tv-selo { margin-top: 6px; }
+}
+@media (max-width: 768px) {
+  /* banner de baixo (prática): a frase e o "Conhecer a formação" também aparecem no celular */
+  .hero .hero-complemento { display: block; margin-top: 10px; }
+  .hero .hero-acoes .btn-linha { display: inline-flex !important; }
+}
+
+/* poster do vídeo do topo também como fundo do quadro: a imagem aparece na hora, mesmo se o vídeo demorar ou falhar */
+.tv-quadro { background: var(--marsala-noite) url("videos/pratica-turma-poster.webp") center / contain no-repeat; }
+/* notebook/desktop: a altura do vídeo acompanha a altura da tela (vh), para o quadro caber inteiro na primeira dobra
+   (1280 x 800, 1440 x 900, 1920 x 900...). Continua 9:16 inteiro, sem corte. */
+@media (min-width: 721px) {
+  .tv-quadro { --h: clamp(360px, calc(100vh - 390px), 720px); }
+  .tv-video { align-self: start; } /* alinhado ao topo dos textos: não desce quando o texto é mais alto que o vídeo */
+}
+@media (max-width: 1240px) and (min-width: 721px) {
+  .tv-quadro { --h: clamp(360px, calc(100vh - 390px), 640px); }
+}
+.tv-quadro video { background: transparent; }
+
+/* Casos clínicos: só 2 casos. No computador ficam lado a lado, centralizados e parados
+   (as cópias do loop são escondidas); no celular segue o arrasto de um por vez, com 2 pontos. */
+@media (min-width: 769px) {
+  #resultados .marquee { overflow: hidden; }
+  #resultados .marquee-faixa { width: 100%; justify-content: center; gap: 24px; animation: none !important; transform: none !important; }
+  #resultados .marquee-item[aria-hidden="true"] { display: none; }
+  #resultados .marquee-item { width: min(520px, calc(50% - 12px)); }
+}
+
+/* =====================================================================
+   Topo no computador (dez/2026, v): vídeo 9:16 inteiro na primeira tela,
+   num tamanho maior, e o bloco de texto centralizado na vertical ao lado.
+   A altura do vídeo segue a altura da tela; logo e espaçamentos encolhem
+   em telas baixas (notebook 1280 x 800) para sobrar espaço para o vídeo.
+   ===================================================================== */
+@media (min-width: 721px) {
+  .topo-video { padding-block: clamp(20px, 3.2vh, 48px) clamp(24px, 3.6vh, 56px); }
+  .tv-in {
+    grid-template-areas: "marca marca" "a video" "cabeca video" "texto video" "b video";
+    grid-template-rows: auto 1fr auto auto 1fr; align-items: stretch;
+  }
+  .tv-cabeca, .tv-texto { align-self: auto; }
+  .tv-video { align-self: center; }
+  .tv-marca { margin-bottom: clamp(18px, 3vh, 40px); }
+  .tv-marca .marca-hero { width: clamp(240px, calc(36vh - 30px), 400px); }
+  .tv-marca .marca-hero .fio { margin-top: clamp(12px, 1.8vh, 22px); }
+  .tv-quadro { --h: clamp(440px, calc(100vh - 77px - 235px), 720px); }
+  .tv-texto .fio { margin-block: clamp(18px, 2.6vh, 28px) clamp(14px, 2vh, 22px); }
+  .tv-acoes { margin-top: clamp(20px, 3vh, 32px); }
+}
+@media (max-width: 1240px) and (min-width: 721px) {
+  .tv-quadro { --h: clamp(420px, calc(100vh - 77px - 235px), 640px); }
+}
+/* telas baixas (notebook): título e textos um pouco menores */
+@media (min-width: 721px) and (max-height: 860px) {
+  .tv-titulo { font-size: clamp(40px, 6.2vh, 52px); }
+  .tv-complemento { font-size: 21px; margin-top: 10px; }
+  .tv-sub { font-size: 16px; line-height: 1.55; }
+  .tv-apoio { margin-top: 14px; }
+}
+/* coluna de texto do tamanho do conteúdo: sem vão vazio entre o texto e o vídeo */
+@media (min-width: 721px) { .tv-in { grid-template-columns: minmax(0, 540px) auto; column-gap: clamp(48px, 5vw, 80px); } }
