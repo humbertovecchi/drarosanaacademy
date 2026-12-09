@@ -409,6 +409,7 @@ button { font: inherit; color: inherit; }
 .consentimento { display: flex; gap: 12px; align-items: flex-start; font-size: var(--t-pequeno); cursor: pointer; }
 .consentimento input { margin-top: 3px; }
 .form .btn { min-height: 56px; }
+.form button[hidden], .btn[hidden] { display: none !important; }
 .form-erro { color: #A3283A; font-size: var(--t-pequeno); }
 .form-ok { background: var(--marsala); color: var(--claro); padding: 18px 22px; font-family: var(--display); font-style: italic; font-size: 20px; }
 
@@ -1124,3 +1125,146 @@ body.travado .wa-flutuante, body.menu-aberto .wa-flutuante { opacity: 0; pointer
 }
 @media (min-width: 769px) { .dep-print { height: 260px; } }
 #resultados { border-top: 1px solid rgba(201, 163, 91, .28); }
+
+
+/* ===== vídeo de apresentação (vertical, com som) ===== */
+.protocolo-video { display: flex; justify-content: center; }
+.protocolo-video.moldura-ouro::after { display: none; }
+.video-in.video-vertical { width: min(100%, 360px); aspect-ratio: 9 / 16; background: var(--marsala-noite); border: 1px solid var(--borda-ouro); box-shadow: 14px 14px 0 -1px var(--papel), 14px 14px 0 0 var(--borda-ouro); }
+.video-in.video-vertical video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.video-capa { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; display: block; }
+.video-capa img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.video-capa:hover img { transform: scale(1.03); }
+.video-capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(46, 15, 19, .95) 0%, rgba(46, 15, 19, .55) 18%, rgba(46, 15, 19, 0) 40%); }
+.video-capa-play { position: absolute; left: 50%; top: 50%; z-index: 2; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; display: grid; place-items: center; color: var(--marsala-noite); background: var(--ouro-grad); box-shadow: 0 10px 30px -10px rgba(20, 5, 8, .6); transition: transform .35s var(--ease); }
+.video-capa-play svg { margin-left: 4px; }
+.video-capa:hover .video-capa-play, .video-capa:focus-visible .video-capa-play { transform: scale(1.08); }
+.video-capa-legenda { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 2; text-align: center; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--ouro-claro); }
+@media (max-width: 768px) {
+  .protocolo-video { margin: 8px 0 0; }
+  .video-in.video-vertical { width: min(100%, 320px); box-shadow: none; }
+}
+.video-capa::after { background: linear-gradient(0deg, rgba(46, 15, 19, .98) 0%, rgba(46, 15, 19, .94) 20%, rgba(46, 15, 19, .5) 32%, rgba(46, 15, 19, 0) 48%); }
+
+/* card "Prática em paciente modelo" (Incluso): só texto, o vídeo está no topo */
+.inc-card.inc-pratica.sem-midia { display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: auto; min-height: 260px; padding: clamp(26px, 2.6vw, 38px); }
+.inc-pratica.sem-midia::after { display: none; }
+.inc-pratica.sem-midia .inc-pratica-texto { position: static; padding: 0; }
+.inc-pratica-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; min-height: 44px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro-claro); text-decoration: none; border-bottom: 1px solid var(--borda-ouro); }
+.inc-pratica-link::before { content: "↑"; letter-spacing: 0; }
+.inc-pratica-link:hover { color: var(--ouro); border-color: var(--ouro); }
+@media (max-width: 720px) { .inc-card.inc-pratica.sem-midia { min-height: 220px; padding: 26px 22px; } .inc-pratica.sem-midia .inc-pratica-texto p { display: block; } }
+
+/* =====================================================================
+   5. ANTES E DEPOIS — pares lado a lado, no estilo do Portfólio 2027:
+   painel vinho com textura, fio dourado interno, títulos em Cormorant.
+   ===================================================================== */
+.ad-trilho {
+  max-width: 1240px; margin: clamp(44px, 4.5vw, 64px) auto 0; padding-inline: var(--margem);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px);
+}
+.ad-trilho:focus-visible { outline-offset: -2px; }
+.ad-card {
+  position: relative; margin: 0; padding: clamp(14px, 1.4vw, 20px) clamp(14px, 1.4vw, 20px) 0;
+  background: var(--marsala-fundo) url("imagens/textura-papel.png"); background-size: 320px 320px;
+  box-shadow: 0 24px 50px -32px rgba(42, 17, 22, .55);
+}
+.ad-card::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--borda-ouro); pointer-events: none; }
+.ad-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ad-foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--marsala-noite); }
+.ad-foto img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.ad-tag { position: absolute; top: 10px; left: 10px; padding: 4px 10px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; background: rgba(46, 15, 19, .74); color: var(--ouro-claro); }
+.ad-card figcaption { display: flex; align-items: baseline; gap: 14px; padding: 16px 6px 20px; }
+.ad-num { font-size: 12px; letter-spacing: .2em; color: var(--ouro); }
+.ad-tema { font-family: "Cormorant Garamond", var(--display); font-weight: 400; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.15; color: var(--ouro-claro); }
+.ad-ctrl { display: none; }
+@media (max-width: 720px) {
+  .ad-trilho {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem);
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 8px;
+  }
+  .ad-trilho::-webkit-scrollbar { display: none; }
+  .ad-card { flex: 0 0 90%; scroll-snap-align: start; padding: 10px 10px 0; }
+  .ad-fotos { gap: 4px; }
+  .ad-card figcaption { padding: 14px 4px 16px; }
+  .ad-tag { top: 8px; left: 8px; font-size: 10px; padding: 3px 8px; letter-spacing: .16em; }
+  .ad-ctrl { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 20px; padding-inline: var(--margem); }
+  .ad-dica { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro-texto); }
+  .ad-pontos { display: flex; gap: 10px; }
+  .ad-pontos i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ouro-texto); transition: background-color .3s ease, transform .3s ease; }
+  .ad-pontos i.on { background: var(--ouro-texto); transform: scale(1.2); }
+}
+
+/* =====================================================================
+   0. ABERTURA: logo + vídeo da prática (primeiro bloco da página)
+   Composição centralizada (máx. 1200 px): logo no topo; abaixo, texto à
+   esquerda e vídeo à direita. O quadro do vídeo tem a proporção exata do
+   arquivo (720 x 1280 = 9:16) e usa "contain": nada é cortado.
+   ===================================================================== */
+.topo-video { color: var(--claro); overflow: clip; padding-block: clamp(32px, 3.4vw, 56px) clamp(36px, 3.4vw, 56px); border-bottom: 1px solid rgba(201, 163, 91, .18); }
+.tv-in {
+  width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--margem);
+  display: grid; grid-template-columns: 600px auto; justify-content: center;
+  grid-template-areas: "marca marca" "cabeca video" "texto video";
+  column-gap: 72px; align-items: center;
+}
+.tv-marca { grid-area: marca; display: flex; justify-content: center; margin-bottom: clamp(28px, 3vw, 44px); }
+.tv-marca { min-width: 0; }
+.tv-marca .marca-hero { width: 420px; max-width: 100%; padding: 0; }
+.tv-marca .marca-hero .fio { margin-top: 22px; }
+.tv-cabeca { grid-area: cabeca; align-self: end; }
+.tv-texto { grid-area: texto; align-self: start; }
+.tv-selo { display: inline-block; padding: 6px 14px; border: 1px solid var(--borda-ouro); font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--ouro); }
+.tv-titulo { margin-top: 24px; font-family: var(--display); font-weight: 400; font-size: clamp(40px, 3.4vw, 52px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; max-width: 17ch; }
+.tv-texto .fio { margin-block: 28px 22px; }
+.tv-sub { font-family: var(--display); font-style: italic; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.4; color: var(--claro-suave); max-width: 32ch; }
+.tv-acoes { margin-top: 32px; display: flex; gap: 12px; }
+.tv-acoes .btn { white-space: nowrap; }
+/* moldura: um fio dourado fino, respiro vinho uniforme e sombra suave */
+.tv-video { grid-area: video; justify-self: start; position: relative; margin: 0; padding: 10px; border: 1px solid rgba(201, 163, 91, .55); background: var(--marsala-noite); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.tv-quadro { --h: clamp(600px, calc(100svh - 330px), 720px); position: relative; aspect-ratio: 720 / 1280; height: var(--h); width: calc(var(--h) * 720 / 1280); background: var(--marsala-noite); overflow: hidden; }
+.tv-quadro video { width: 100%; height: 100%; object-fit: contain; background: var(--marsala-noite); }
+@media (max-width: 1240px) and (min-width: 721px) {
+  .tv-in { grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; }
+  .tv-quadro { --h: clamp(480px, calc(100svh - 330px), 640px); }
+  .tv-acoes { flex-wrap: wrap; }
+}
+@media (max-width: 1000px) and (min-width: 721px) { .tv-titulo { font-size: 40px; } }
+@media (max-width: 720px) {
+  .topo-video { padding-block: 26px 52px; }
+  .tv-in { grid-template-columns: minmax(0, 1fr); grid-template-areas: "marca" "video" "cabeca" "texto"; text-align: center; }
+  .tv-marca { margin-bottom: 0; }
+  .tv-marca .marca-hero { width: min(70%, 260px); }
+  .tv-marca .marca-hero .fio { margin-top: 16px; }
+  .tv-video { justify-self: center; margin-top: 26px; padding: 8px; width: min(100%, 330px, max(250px, calc((100svh - 76px - 230px) * 9 / 16 + 18px))); }
+  .tv-quadro { height: auto; width: 100%; }
+  .tv-cabeca { align-self: auto; margin-top: 30px; }
+  .tv-titulo { margin: 14px auto 0; font-size: clamp(32px, 9vw, 40px); }
+  .tv-selo { font-size: 11px; padding: 5px 12px; }
+  .tv-texto .fio { margin: 30px auto 18px; background: var(--fio-grad); }
+  .tv-sub { margin-inline: auto; font-size: 19px; }
+  .tv-acoes { flex-direction: column; margin-top: 26px; }
+  .tv-acoes .btn { width: 100%; }
+}
+
+/* antes e depois: etiquetas abaixo das fotos (sempre inteiras) e divisor com "R" dourado em marca d'água */
+.ad-fotos { position: relative; gap: clamp(10px, 1.2vw, 16px); }
+.ad-fotos::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 30px; width: 1px; transform: translateX(-50%); background: linear-gradient(180deg, rgba(216, 182, 117, 0), rgba(216, 182, 117, .85) 18%, rgba(216, 182, 117, .85) 82%, rgba(216, 182, 117, 0)); z-index: 2; pointer-events: none; }
+.ad-lado { display: flex; flex-direction: column; min-width: 0; }
+.ad-tag { position: static; align-self: center; margin-top: 10px; padding: 0; background: none; font-size: 11px; line-height: 20px; letter-spacing: .26em; text-transform: uppercase; color: var(--ouro); }
+.ad-r {
+  position: absolute; left: 50%; top: calc((100% - 30px) / 2); transform: translate(-50%, -50%); z-index: 3; pointer-events: none;
+  font-family: var(--display); font-weight: 400; font-size: clamp(56px, 5.4vw, 84px); line-height: 1; padding: 0 .08em;
+  background: var(--ouro-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  opacity: .9; filter: drop-shadow(0 1px 1px rgba(46, 15, 19, .7)) drop-shadow(0 2px 10px rgba(46, 15, 19, .6));
+}
+.ad-card figcaption { padding-top: 12px; }
+@media (max-width: 720px) {
+  .ad-fotos { gap: 10px; }
+  .ad-r { font-size: 44px; }
+  .ad-tag { font-size: 10px; margin-top: 8px; letter-spacing: .2em; }
+}
+
+/* vídeo "Apresentação do protocolo": moldura alinhada, igual à do topo (fio dourado + respiro vinho) */
+.video-in.video-vertical { border: 10px solid var(--marsala-noite); outline: 1px solid rgba(201, 163, 91, .55); outline-offset: 0; box-shadow: 0 34px 60px -34px rgba(42, 17, 22, .55); }
+@media (max-width: 720px) { .video-in.video-vertical { border-width: 8px; box-shadow: 0 24px 40px -26px rgba(42, 17, 22, .5); } }

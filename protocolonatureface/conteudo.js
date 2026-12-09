@@ -76,11 +76,24 @@ window.CONTEUDO = {
     itens: [
       { texto: "O Protocolo",   ancora: "#protocolo" },
       { texto: "A Dra. Rosana", ancora: "#dra-rosana" },
-      { texto: "Resultados",    ancora: "#resultados" },
+      { texto: "Resultados",    ancora: "#antes-depois" },
       { texto: "Depoimentos",   ancora: "#depoimentos" },
       { texto: "Turmas e condições", ancora: "#investimento" }
     ],
     botao: "Quero participar"
+  },
+
+  /* -------------------------------------------------------------------
+     0. VÍDEO DE ABERTURA (primeiro bloco da página)
+     Vídeo vertical (720 x 1280), mudo e em loop. Aparece inteiro, sem corte.
+     Os arquivos do vídeo e da capa ficam no index.html (seção "topo-video").
+     ------------------------------------------------------------------- */
+  videoTopo: {
+    selo: "Na formação",
+    titulo: "Prática em paciente modelo",
+    texto: "Você aplica o protocolo em paciente modelo, com acompanhamento.",
+    botao: "Quero garantir minha vaga",
+    botaoConhecer: "Conhecer a formação"
   },
 
   /* -------------------------------------------------------------------
@@ -101,7 +114,7 @@ window.CONTEUDO = {
     botaoPrincipal: "Quero garantir minha vaga",
     botaoWhatsapp: "Falar com a equipe no WhatsApp",
     // Linha de apoio abaixo dos botões.
-    linhaApoio: "Próxima turma: 4 e 5 de dezembro de 2026 · Presencial"
+    linhaApoio: "Próxima turma: 15 e 16 de janeiro de 2027 · Presencial"
   },
 
   /* -------------------------------------------------------------------
@@ -110,6 +123,12 @@ window.CONTEUDO = {
   protocolo: {
     titulo: "O que é o Protocolo NatureFace",
     // Link do vídeo de apresentação (YouTube ou Vimeo). Vazio = marcador.
+    // Vídeo de apresentação: arquivo próprio do site (tem som; a pessoa aperta o play).
+    // Para usar YouTube/Vimeo no lugar, deixe videoArquivo vazio e cole o link em "video".
+    videoArquivo: "videos/apresentacao-protocolo.mp4",
+    videoArquivoWebm: "videos/apresentacao-protocolo.webm",
+    videoCapa: "videos/apresentacao-protocolo-poster.webp?v=20261209",
+    videoLegenda: "Apresentação do protocolo",
     video: "",
     videoMarcador: "[PREENCHER: vídeo de apresentação do protocolo]",
     paragrafos: [
@@ -247,6 +266,26 @@ window.CONTEUDO = {
      6. ANTES E DEPOIS (galeria com ampliação ao clicar)
      Para incluir mais: copie uma linha { ... }, troque o arquivo e a legenda.
      ------------------------------------------------------------------- */
+  /* -------------------------------------------------------------------
+     5. ANTES E DEPOIS (fotos do Portfólio Protocolo NatureFace 2027)
+     Cada par: duas fotos 4:5 (640 x 800 px) em imagens/ (ad-01-antes.webp etc.).
+     "pagina" = página do PDF do portfólio de onde a foto veio (só referência).
+     ------------------------------------------------------------------- */
+  antesDepois: {
+    rotulo: "Antes e depois",
+    titulo: "Resultados do Protocolo NatureFace",
+    legenda: "Casos do portfólio da Dra. Rosana Vecchi. Cada pele responde de um jeito.",
+    dica: "Deslize para ver os casos",
+    pares: [
+      { antes: "imagens/ad-01-antes.webp", depois: "imagens/ad-01-depois.webp", tema: "Rugas e flacidez",          pagina: 2 },
+      { antes: "imagens/ad-02-antes.webp", depois: "imagens/ad-02-depois.webp", tema: "Rugas e qualidade da pele", pagina: 14 },
+      { antes: "imagens/ad-03-antes.webp", depois: "imagens/ad-03-depois.webp", tema: "Flacidez e rugas",          pagina: 9 },
+      { antes: "imagens/ad-04-antes.webp", depois: "imagens/ad-04-depois.webp", tema: "Textura e manchas",         pagina: 5 },
+      { antes: "imagens/ad-05-antes.webp", depois: "imagens/ad-05-depois.webp", tema: "Qualidade da pele, perfil", pagina: 11 },
+      { antes: "imagens/ad-06-antes.webp", depois: "imagens/ad-06-depois.webp", tema: "Cicatrizes de acne",        pagina: 10 }
+    ]
+  },
+
   resultados: {
     titulo: "Casos clínicos",
     rotulo: "Resultados",
@@ -323,9 +362,12 @@ window.CONTEUDO = {
     praticaTitulo: "Prática em paciente modelo",
     praticaSelo: "Na formação",
     praticaTexto: "Você aplica o protocolo em paciente modelo, com acompanhamento.",
-    praticaVideo: "videos/pratica-turma.mp4",       // vídeo curto, mudo, em loop (fundo do card)
-    praticaVideoWebm: "videos/pratica-turma.webm",  // versão mais leve para navegadores compatíveis
-    praticaImagem: "videos/pratica-turma-poster.webp", // capa (aparece antes do vídeo carregar)
+    // O vídeo da prática agora abre a página (seção "topo-video" no index.html).
+    // Aqui o card fica só com o texto, para o vídeo não aparecer repetido.
+    praticaVideo: "",
+    praticaVideoWebm: "",
+    praticaImagem: "",
+    praticaLink: "Ver a prática no topo da página",
     // Faixa discreta no fim da seção (ícone: apostila, guia, certificado, grupo)
     extras: [
       { icone: "apostila",    titulo: "Apostila completa", texto: "12 módulos de formação clínica" },
@@ -344,8 +386,8 @@ window.CONTEUDO = {
     // Cada turma vira um card. "dataCompleta" vai na mensagem do WhatsApp
     // e na lista do formulário.
     lista: [
-      { mes: "Dezembro", dias: "04 e 05", ano: "2026", formato: "2 dias presenciais", horario: "8h às 18h", dataCompleta: "4 e 5 de dezembro de 2026" },
-      { mes: "Janeiro",  dias: "15 e 16", ano: "2027", formato: "2 dias presenciais", horario: "8h às 18h", dataCompleta: "15 e 16 de janeiro de 2027" }
+      { mes: "Janeiro",   dias: "15 e 16", ano: "2027", formato: "2 dias presenciais", horario: "8h às 18h", dataCompleta: "15 e 16 de janeiro de 2027" },
+      { mes: "Fevereiro", dias: "26 e 27", ano: "2027", formato: "2 dias presenciais", horario: "8h às 18h", dataCompleta: "26 e 27 de fevereiro de 2027" }
     ],
     botaoTurma: "Quero esta turma",
     // Mensagem do WhatsApp ao clicar em "Quero esta turma" ({data} vira a data da turma)

@@ -102,10 +102,43 @@
     } else if (I.praticaImagem) pm.innerHTML = '<img src="' + esc(I.praticaImagem) + '" alt="">';
   }
 
+  /* ---------- vídeo de abertura (topo): mudo, em loop, inteiro (sem corte) ---------- */
+  var tq = document.querySelector("[data-video-topo]");
+  if (tq) {
+    var tv = tq.querySelector("video");
+    tv.muted = true; tv.defaultMuted = true; tv.playsInline = true;
+    var tplay = document.createElement("button");
+    tplay.type = "button"; tplay.className = "video-play"; tplay.setAttribute("aria-label", "Tocar vídeo"); tplay.hidden = true;
+    tplay.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+    tq.appendChild(tplay);
+    var tocaTopo = function () { var p = tv.play(); if (p && p.catch) p.then(function () { tplay.hidden = true; }).catch(function () { tplay.hidden = false; }); };
+    tplay.addEventListener("click", function () { tv.muted = true; tocaTopo(); });
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { tv.removeAttribute("autoplay"); tv.pause(); tplay.hidden = false; }
+    else if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (ents) { ents.forEach(function (e) { if (e.isIntersecting) tocaTopo(); else tv.pause(); }); }, { threshold: .2 }).observe(tq);
+    } else tocaTopo();
+  }
+
   /* ---------- vídeo do protocolo ---------- */
   var pv = document.querySelector('[data-video="protocolo"]');
   var P = C.protocolo || {};
-  if (pv) pv.innerHTML = P.video ? iframe(P.video, P.titulo) : placeholder(P.videoMarcador || "[PREENCHER: vídeo]", true);
+  if (pv && P.videoArquivo) {
+    // vídeo próprio com som: capa com play dourado; o vídeo só começa quando a pessoa toca
+    pv.classList.add("video-vertical");
+    pv.innerHTML = '<button class="video-capa" type="button" aria-label="Assistir: ' + esc(semTags(P.videoLegenda || P.titulo)) + '">' +
+      '<img src="' + esc(P.videoCapa || "") + '" alt="" loading="lazy" decoding="async">' +
+      '<span class="video-capa-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>' +
+      '<span class="video-capa-legenda">' + marca(P.videoLegenda || "") + "</span></button>";
+    pv.querySelector(".video-capa").addEventListener("click", function () {
+      var v = document.createElement("video");
+      v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", ""); v.preload = "auto";
+      if (P.videoCapa) v.poster = P.videoCapa;
+      var s1 = document.createElement("source"); s1.src = P.videoArquivo; s1.type = "video/mp4"; v.appendChild(s1);
+      if (P.videoArquivoWebm) { var s2 = document.createElement("source"); s2.src = P.videoArquivoWebm; s2.type = "video/webm"; v.appendChild(s2); }
+      pv.innerHTML = ""; pv.appendChild(v);
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  } else if (pv) pv.innerHTML = P.video ? iframe(P.video, P.titulo) : placeholder(P.videoMarcador || "[PREENCHER: vídeo]", true);
 
   /* ---------- listas ---------- */
   var listas = {
@@ -167,6 +200,16 @@
           '<button class="caso protegida" type="button" data-galeria="resultados" data-indice="' + i + '" aria-label="Ampliar: ' + esc(semTags(f.descricao || f.legenda)) + '">' +
           '<div class="caso-img"><img src="' + esc(f.card) + '" srcset="' + esc(f.card.replace(".webp", "-600.webp")) + ' 604w, ' + esc(f.card) + ' 1208w" sizes="(max-width: 720px) 85vw, 520px" alt="' + esc(semTags(f.descricao || f.legenda)) + '" width="1208" height="800" loading="lazy" decoding="async" draggable="false">' +
           '<span class="caso-tag antes">Antes</span><span class="caso-tag depois">Depois</span></div></button></div>';
+      }).join("");
+    },
+    "antesDepois.pares": function () {
+      return ((C.antesDepois || {}).pares || []).map(function (f, i) {
+        var t = semTags(f.tema || "");
+        return '<figure class="ad-card revela" style="--d:' + (i % 2) + '">' +
+          '<div class="ad-fotos protegida">' +
+          '<div class="ad-lado"><div class="ad-foto"><img src="' + esc(f.antes) + '" alt="Antes: ' + esc(t) + '" width="640" height="800" loading="lazy" decoding="async" draggable="false"></div><span class="ad-tag">Antes</span></div>' +
+          '<div class="ad-lado"><div class="ad-foto"><img src="' + esc(f.depois) + '" alt="Depois: ' + esc(t) + '" width="640" height="800" loading="lazy" decoding="async" draggable="false"></div><span class="ad-tag">Depois</span></div>' +
+          '<span class="ad-r" aria-hidden="true">R</span></div><figcaption><span class="ad-num">' + dois(i + 1) + '</span><span class="ad-tema">' + marca(f.tema) + "</span></figcaption></figure>";
       }).join("");
     },
     "depoimentos.videos": function () {
@@ -275,6 +318,20 @@
       inp.type = "text"; inp.id = "f-prof"; inp.name = "profissao"; inp.required = true; inp.placeholder = "Ex.: biomédica, esteticista";
       sp.replaceWith(inp);
     }
+  }
+
+  /* ---------- antes e depois: pontos do carrossel no celular ---------- */
+  var adT = document.querySelector(".ad-trilho"), adP = document.querySelector(".ad-pontos");
+  if (adT && adP) {
+    var adCards = adT.querySelectorAll(".ad-card");
+    adP.innerHTML = Array.prototype.map.call(adCards, function () { return "<i></i>"; }).join("");
+    var adMarca = function () {
+      var w = adCards[0] ? adCards[0].getBoundingClientRect().width : 1;
+      var n = Math.round(adT.scrollLeft / (w + 14));
+      Array.prototype.forEach.call(adP.children, function (el, j) { el.classList.toggle("on", j === n); });
+    };
+    adT.addEventListener("scroll", adMarca, { passive: true });
+    adMarca();
   }
 
   /* ---------- menu do celular ---------- */
@@ -536,8 +593,10 @@
 
   /* ---------- formulário (envio provisório pelo WhatsApp) ---------- */
   var form = document.getElementById("form-interesse");
+  var enviado = false; // trava: impede enviar duas vezes
   function limpaForm() {
     if (!form) return;
+    enviado = false;
     form.reset();
     form.querySelectorAll(".invalido").forEach(function (c) { c.classList.remove("invalido"); });
     form.querySelector(".form-erro").hidden = true;
@@ -547,6 +606,7 @@
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (enviado) return;
       var erro = form.querySelector(".form-erro"), ok = form.querySelector(".form-ok"), primeiro = null;
       form.querySelectorAll("input, select").forEach(function (c) {
         if (c.name === "whatsapp") c.setCustomValidity(c.value.replace(/\D/g, "").length >= 10 ? "" : "Informe DDD e número.");
@@ -556,7 +616,8 @@
       });
       if (primeiro) { erro.hidden = false; primeiro.focus(); return; }
       erro.hidden = true;
-      if (!enviarFormulario(Object.fromEntries(new FormData(form)))) return;
+      enviado = true;
+      if (!enviarFormulario(Object.fromEntries(new FormData(form)))) { enviado = false; return; }
       form.querySelector('button[type="submit"]').hidden = true;
       ok.hidden = false;
     });
